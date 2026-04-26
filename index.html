@@ -3,199 +3,146 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bovine Elite | Organic Luxury Dashboard</title>
+    <title>BOVINE KINETIC | High-Performance Lab</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Google Fonts: Montserrat & Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Outfit & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <!-- AOS CSS -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <!-- Leaflet CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body>
+<body class="kinetic-theme">
+
+    <!-- Background Kinetic Lines -->
+    <div class="kinetic-overlay">
+        <svg class="tech-lines" width="100%" height="100%">
+            <path class="line-path path-1" d="M-100,200 L400,600 L1200,-100"></path>
+            <path class="line-path path-2" d="M1500,800 L800,200 L-200,500"></path>
+        </svg>
+    </div>
 
     <div class="dashboard-wrapper">
         <!-- Sidebar -->
         <aside class="sidebar">
             <div class="sidebar-header">
-                <i data-lucide="cow" class="logo-icon"></i>
-                <span class="logo-text">BOVINE ELITE</span>
+                <div class="logo-box">
+                    <i data-lucide="zap" class="logo-icon"></i>
+                </div>
+                <span class="logo-text">B-KINETIC</span>
             </div>
             <nav class="sidebar-nav">
-                <a href="#" class="nav-item active"><i data-lucide="layout-dashboard"></i> Dashboard</a>
-                <a href="#" class="nav-item"><i data-lucide="activity"></i> Health Monitoring</a>
-                <a href="#" class="nav-item"><i data-lucide="milk"></i> Production</a>
-                <a href="#" class="nav-item"><i data-lucide="map-pin"></i> GPS Tracking</a>
-                <a href="#" class="nav-item"><i data-lucide="calendar"></i> Schedules</a>
-                <a href="#" class="nav-item settings"><i data-lucide="settings"></i> Settings</a>
+                <a href="#core-os" class="nav-item active"><i data-lucide="terminal"></i> <span>Core OS</span></a>
+                <a href="#bio-vitals" class="nav-item"><i data-lucide="activity"></i> <span>Bio-Vitals</span></a>
+                <a href="#analytics" class="nav-item"><i data-lucide="cpu"></i> <span>Analytics</span></a>
+                <a href="#fleet-gps" class="nav-item"><i data-lucide="radar"></i> <span>Fleet GPS</span></a>
+                <a href="#config" class="nav-item settings"><i data-lucide="sliders"></i> <span>Config</span></a>
             </nav>
         </aside>
 
         <!-- Main Content -->
         <main class="main-content">
-            <!-- Header -->
-            <header class="top-header">
-                <div class="search-box">
-                    <i data-lucide="search"></i>
-                    <input type="text" placeholder="Search cows, health reports...">
+            <header class="top-header" id="core-os">
+                <div class="system-status">
+                    <span class="status-tag">SYSTEM: ACTIVE</span>
+                    <span class="status-id">NODE_0824</span>
                 </div>
-                <div class="user-profile">
-                    <div class="status-indicator">
-                        <span class="dot"></span> Farm Status: Optimal
-                    </div>
-                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User" class="avatar">
+                <div class="user-block">
+                    <div class="scanner-line"></div>
+                    <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Bovine" alt="User" class="avatar">
                 </div>
             </header>
 
-            <!-- Dashboard Grid -->
             <div class="container-fluid p-4">
-                <div class="row g-4 mb-4">
-                    <!-- Stats Cards -->
-                    <div class="col-md-4" data-aos="fade-up">
-                        <div class="stat-card">
-                            <div class="stat-icon green"><i data-lucide="users"></i></div>
-                            <div class="stat-info">
-                                <h3>1,284</h3>
-                                <p>Total Cattle</p>
-                            </div>
+                <!-- Performance Stats -->
+                <div class="row g-4 mb-4" id="bio-vitals">
+                    <div class="col-md-3" data-aos="zoom-in">
+                        <div class="kinetic-card mini">
+                            <div class="card-glow"></div>
+                            <p class="label">TOTAL_FLEET</p>
+                            <h2 class="mono">1,284</h2>
                         </div>
                     </div>
-                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-                        <div class="stat-card">
-                            <div class="stat-icon tan"><i data-lucide="droplet"></i></div>
-                            <div class="stat-info">
-                                <h3>4,850 L</h3>
-                                <p>Daily Milk Yield</p>
-                            </div>
+                    <div class="col-md-3" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="kinetic-card mini accent">
+                            <div class="card-glow"></div>
+                            <p class="label">YIELD_VELOCITY</p>
+                            <h2 class="mono">4,850 L</h2>
                         </div>
                     </div>
-                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-                        <div class="stat-card">
-                            <div class="stat-icon dark"><i data-lucide="heart-pulse"></i></div>
-                            <div class="stat-info">
-                                <h3>98.2%</h3>
-                                <p>Health Index</p>
-                            </div>
+                    <div class="col-md-3" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="kinetic-card mini">
+                            <div class="card-glow"></div>
+                            <p class="label">BIO_STABILITY</p>
+                            <h2 class="mono">98.2%</h2>
+                        </div>
+                    </div>
+                    <div class="col-md-3" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="kinetic-card mini">
+                            <div class="card-glow"></div>
+                            <p class="label">NETWORK_UPTIME</p>
+                            <h2 class="mono">99.9%</h2>
                         </div>
                     </div>
                 </div>
 
-                <div class="row g-4 mb-4">
-                    <!-- Milk Production: Stacked Bar -->
-                    <div class="col-lg-6" data-aos="fade-right">
-                        <div class="content-card">
-                            <div class="card-header">
-                                <h4>Milk Production (AM vs PM)</h4>
-                                <i data-lucide="bar-chart-3" class="text-muted"></i>
+                <!-- Main Analytics Grid -->
+                <div class="row g-4 mb-4" id="analytics">
+                    <div class="col-lg-8" data-aos="fade-right">
+                        <div class="kinetic-card main-chart">
+                            <div class="card-header-tech">
+                                <h3>PRODUCTION_TRAJECTORY</h3>
+                                <div class="tech-dots"><span></span><span></span><span></span></div>
                             </div>
-                            <div class="chart-wrapper">
+                            <div class="chart-container">
                                 <canvas id="productionBarChart"></canvas>
                             </div>
                         </div>
                     </div>
-                    <!-- Milk Quality: Line Chart -->
-                    <div class="col-lg-6" data-aos="fade-left">
-                        <div class="content-card">
-                            <div class="card-header">
-                                <h4>Milk Quality (Fat & Protein)</h4>
-                                <i data-lucide="line-chart" class="text-muted"></i>
+                    <div class="col-lg-4" data-aos="fade-left">
+                        <div class="kinetic-card">
+                            <div class="card-header-tech">
+                                <h3>HERD_EFFICIENCY</h3>
                             </div>
-                            <div class="chart-wrapper">
-                                <canvas id="qualityLineChart"></canvas>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row g-4 mb-4">
-                    <!-- Herd Efficiency: Radar Chart -->
-                    <div class="col-lg-4" data-aos="fade-up">
-                        <div class="content-card">
-                            <div class="card-header">
-                                <h4>Herd Efficiency Matrix</h4>
-                                <i data-lucide="target" class="text-muted"></i>
-                            </div>
-                            <div class="chart-wrapper radar">
+                            <div class="chart-container radar">
                                 <canvas id="efficiencyRadarChart"></canvas>
                             </div>
                         </div>
                     </div>
-                    <!-- Breed Distribution: Doughnut -->
-                    <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                        <div class="content-card">
-                            <div class="card-header">
-                                <h4>Breed Distribution</h4>
-                                <i data-lucide="pie-chart" class="text-muted"></i>
+                </div>
+
+                <div class="row g-4" id="fleet-gps">
+                    <div class="col-lg-6" data-aos="fade-up">
+                        <div class="kinetic-card">
+                            <div class="card-header-tech">
+                                <h3>BIO_QUALITY_INDEX</h3>
                             </div>
-                            <div class="chart-wrapper">
+                            <div class="chart-container">
+                                <canvas id="qualityLineChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                        <div class="kinetic-card">
+                            <div class="card-header-tech">
+                                <h3>FLEET_DISTRIBUTION</h3>
+                            </div>
+                            <div class="chart-container">
                                 <canvas id="breedDoughnutChart"></canvas>
                             </div>
                         </div>
                     </div>
-                    <!-- Nutritional Intake: Bar Chart -->
-                    <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                        <div class="content-card">
-                            <div class="card-header">
-                                <h4>Feed Consumption (KG)</h4>
-                                <i data-lucide="leaf" class="text-muted"></i>
-                            </div>
-                            <div class="chart-wrapper">
-                                <canvas id="feedBarChart"></canvas>
-                            </div>
-                        </div>
-                    </div>
                 </div>
-
-                <div class="row g-4 mt-1">
-                    <!-- GPS Tracking Map -->
-                    <div class="col-lg-8" data-aos="fade-up">
-                        <div class="content-card map-card">
-                            <div class="card-header">
-                                <h4>Pasture Location (Active Herd)</h4>
-                                <button class="btn btn-sm btn-outline-secondary">View Full Map</button>
+                <div class="row g-4 mt-4" id="config" data-aos="fade-up">
+                    <div class="col-12">
+                        <div class="kinetic-card">
+                            <div class="card-header-tech">
+                                <h3>CONFIG</h3>
                             </div>
-                            <div id="map" style="height: 350px; border-radius: 12px;"></div>
-                        </div>
-                    </div>
-                    <!-- Recent Health Alerts -->
-                    <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                        <div class="content-card">
-                            <div class="card-header">
-                                <h4>Recent Alerts</h4>
-                                <i data-lucide="bell" class="text-muted"></i>
-                            </div>
-                            <div class="alert-list">
-                                <div class="alert-item d-flex align-items-center gap-3 mb-3 pb-3 border-bottom">
-                                    <div class="alert-badge warning">!</div>
-                                    <div class="alert-content">
-                                        <h6 class="mb-0">Low Activity: Cow #402</h6>
-                                        <p class="small text-muted mb-0">Detected in Section B-12</p>
-                                    </div>
-                                    <span class="ms-auto small text-muted">2m ago</span>
-                                </div>
-                                <div class="alert-item d-flex align-items-center gap-3 mb-3 pb-3 border-bottom">
-                                    <div class="alert-badge success">✓</div>
-                                    <div class="alert-content">
-                                        <h6 class="mb-0">Vaccination Complete</h6>
-                                        <p class="small text-muted mb-0">Herd Group A (42 Cows)</p>
-                                    </div>
-                                    <span class="ms-auto small text-muted">1h ago</span>
-                                </div>
-                                <div class="alert-item d-flex align-items-center gap-3">
-                                    <div class="alert-badge danger">!</div>
-                                    <div class="alert-content">
-                                        <h6 class="mb-0">Temp Spike: Cow #128</h6>
-                                        <p class="small text-muted mb-0">Critical: 104.2°F</p>
-                                    </div>
-                                    <span class="ms-auto small text-muted">3h ago</span>
-                                </div>
-                            </div>
-                            <button class="btn w-100 mt-3 btn-outline-dark btn-sm">View All Alerts</button>
+                            <p>Access system settings, optimization controls, and diagnostics from here.</p>
                         </div>
                     </div>
                 </div>
@@ -204,14 +151,12 @@
     </div>
 
     <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="js/main.js"></script>
     <script>
         lucide.createIcons();
-        AOS.init({ duration: 800, once: true });
+        AOS.init({ duration: 600, once: true });
     </script>
 </body>
 </html>
