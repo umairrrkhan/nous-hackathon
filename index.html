@@ -59,31 +59,45 @@
             <div class="container-fluid p-4">
                 <!-- Performance Stats -->
                 <div class="row g-4 mb-4" id="bio-vitals">
-                    <div class="col-md-3" data-aos="zoom-in">
+                    <div class="col-md-2" data-aos="zoom-in">
                         <div class="kinetic-card mini">
                             <div class="card-glow"></div>
                             <p class="label">TOTAL_FLEET</p>
                             <h2 class="mono">1,284</h2>
                         </div>
                     </div>
-                    <div class="col-md-3" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="col-md-2" data-aos="zoom-in" data-aos-delay="100">
                         <div class="kinetic-card mini accent">
                             <div class="card-glow"></div>
                             <p class="label">YIELD_VELOCITY</p>
                             <h2 class="mono">4,850 L</h2>
                         </div>
                     </div>
-                    <div class="col-md-3" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="col-md-2" data-aos="zoom-in" data-aos-delay="200">
                         <div class="kinetic-card mini">
                             <div class="card-glow"></div>
                             <p class="label">BIO_STABILITY</p>
                             <h2 class="mono">98.2%</h2>
                         </div>
                     </div>
-                    <div class="col-md-3" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="col-md-2" data-aos="zoom-in" data-aos-delay="300">
                         <div class="kinetic-card mini">
                             <div class="card-glow"></div>
-                            <p class="label">NETWORK_UPTIME</p>
+                            <p class="label">CALF_HEALTH</p>
+                            <h2 class="mono">99.1%</h2>
+                        </div>
+                    </div>
+                    <div class="col-md-2" data-aos="zoom-in" data-aos-delay="400">
+                        <div class="kinetic-card mini">
+                            <div class="card-glow"></div>
+                            <p class="label">LOC_ACTIVE</p>
+                            <h2 class="mono">100%</h2>
+                        </div>
+                    </div>
+                    <div class="col-md-2" data-aos="zoom-in" data-aos-delay="500">
+                        <div class="kinetic-card mini">
+                            <div class="card-glow"></div>
+                            <p class="label">UPTIME</p>
                             <h2 class="mono">99.9%</h2>
                         </div>
                     </div>
@@ -114,7 +128,81 @@
                     </div>
                 </div>
 
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-6" data-aos="fade-right">
+                        <div class="kinetic-card">
+                            <div class="card-header-tech">
+                                <i data-lucide="baby" class="header-icon"></i>
+                                <h3>CALF_NURSERY_STATUS</h3>
+                            </div>
+                            <div class="nursery-grid">
+                                <div class="nursery-item">
+                                    <span class="label">POD_A1</span>
+                                    <div class="status-bar active"></div>
+                                    <span class="value">98% OPTIMAL</span>
+                                </div>
+                                <div class="nursery-item">
+                                    <span class="label">POD_A2</span>
+                                    <div class="status-bar active"></div>
+                                    <span class="value">99% OPTIMAL</span>
+                                </div>
+                                <div class="nursery-item">
+                                    <span class="label">POD_B1</span>
+                                    <div class="status-bar warning"></div>
+                                    <span class="value">85% CHECK REQ</span>
+                                </div>
+                                <div class="nursery-item">
+                                    <span class="label">POD_B2</span>
+                                    <div class="status-bar active"></div>
+                                    <span class="value">97% OPTIMAL</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left">
+                        <div class="kinetic-card">
+                            <div class="card-header-tech">
+                                <i data-lucide="droplets" class="header-icon"></i>
+                                <h3>MILK_DERIVATIVES_FLOW</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="milkDerivativesChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="row g-4" id="fleet-gps">
+                    <div class="col-lg-8" data-aos="fade-up">
+                        <div class="kinetic-card">
+                            <div class="card-header-tech">
+                                <i data-lucide="map-pin" class="header-icon"></i>
+                                <h3>FLEET_GEOSPATIAL_OS</h3>
+                            </div>
+                            <div class="map-simulation">
+                                <div class="map-grid"></div>
+                                <div class="map-point" style="top: 20%; left: 30%;"></div>
+                                <div class="map-point" style="top: 50%; left: 60%;"></div>
+                                <div class="map-point" style="top: 70%; left: 20%;"></div>
+                                <div class="map-point" style="top: 30%; left: 80%;"></div>
+                                <div class="radar-sweep"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="kinetic-card">
+                            <div class="card-header-tech">
+                                <i data-lucide="navigation" class="header-icon"></i>
+                                <h3>LIVE_COORDINATE_FEED</h3>
+                            </div>
+                            <div class="coord-feed mono" id="coord-feed">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mt-4 mb-4" id="fleet-stats">
                     <div class="col-lg-6" data-aos="fade-up">
                         <div class="kinetic-card">
                             <div class="card-header-tech">

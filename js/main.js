@@ -135,6 +135,53 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 5. Background Kinetic Path Re-trigger (Optional smoothing)
+    // 5. Milk Derivatives Flow (Horizontal Bar)
+    new Chart(document.getElementById('milkDerivativesChart'), {
+        type: 'bar',
+        data: {
+            labels: ['RAW_MILK', 'CHEESE_BASE', 'BUTTER_FAT', 'WHEY_PRO'],
+            datasets: [{
+                label: 'KG_PER_HOUR',
+                data: [450, 320, 180, 240],
+                backgroundColor: [neonLime, neonCyan, neonLime, neonCyan],
+                borderRadius: 4
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                x: { grid: { borderDash: [2, 2] } },
+                y: { grid: { display: false } }
+            }
+        }
+    });
+
+    // 6. Live Coordinate Feed Simulation
+    const coordFeed = document.getElementById('coord-feed');
+    const prefixes = ['FLEET_A', 'FLEET_B', 'CALF_N', 'UNIT_X'];
+    
+    function generateCoord() {
+        const id = prefixes[Math.floor(Math.random() * prefixes.length)] + '_' + Math.floor(Math.random() * 999);
+        const lat = (Math.random() * 10 + 40).toFixed(4);
+        const lng = (Math.random() * 10 - 80).toFixed(4);
+        const entry = document.createElement('div');
+        entry.className = 'coord-entry';
+        entry.innerHTML = `[${new Date().toLocaleTimeString()}] <span style="color:white">${id}</span> :: LOC(${lat}, ${lng})`;
+        
+        coordFeed.prepend(entry);
+        if (coordFeed.children.length > 15) {
+            coordFeed.removeChild(coordFeed.lastChild);
+        }
+    }
+
+    setInterval(generateCoord, 2000);
+    for(let i=0; i<8; i++) generateCoord();
+
+    // 7. Background Kinetic Path Re-trigger (Optional smoothing)
     console.log('BOVINE_KINETIC_OS :: INITIALIZED');
 });

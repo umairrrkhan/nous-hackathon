@@ -262,6 +262,134 @@ body {
     height: 300px;
 }
 
+/* Nursery Grid */
+.nursery-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.nursery-item {
+    display: grid;
+    grid-template-columns: 80px 1fr 100px;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 8px;
+}
+
+.status-bar {
+    height: 4px;
+    background: #30363D;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.status-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0;
+    transition: width 1s ease;
+}
+
+.status-bar.active::after {
+    width: 95%;
+    background: var(--neon-lime);
+    box-shadow: 0 0 10px var(--neon-lime);
+}
+
+.status-bar.warning::after {
+    width: 85%;
+    background: #FFB800;
+    box-shadow: 0 0 10px #FFB800;
+}
+
+.value {
+    font-size: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    text-align: right;
+}
+
+/* Map Simulation */
+.map-simulation {
+    height: 350px;
+    background: #080C10;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.map-grid {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background-image: 
+        linear-gradient(rgba(204, 255, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(204, 255, 0, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    transform: rotateX(45deg);
+}
+
+.map-point {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--neon-lime);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--neon-lime);
+    animation: pulsePoint 2s infinite;
+}
+
+@keyframes pulsePoint {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.radar-sweep {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: conic-gradient(from 0deg, rgba(204, 255, 0, 0.1) 0%, transparent 20%);
+    animation: sweep 4s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes sweep {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Coordinate Feed */
+.coord-feed {
+    height: 350px;
+    overflow-y: auto;
+    font-size: 0.8rem;
+    color: var(--neon-cyan);
+    padding-right: 10px;
+}
+
+.coord-entry {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    opacity: 0.8;
+}
+
+.coord-entry:first-child {
+    color: var(--neon-lime);
+    opacity: 1;
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
     width: 6px;
